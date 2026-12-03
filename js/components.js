@@ -5,6 +5,7 @@ function renderHeader(activePage) {
     { id: 'home', label: 'Overview', href: 'index.html' },
     { id: 'courses', label: 'Courses', href: 'courses.html' },
     { id: 'cpl', label: 'CPL Pathways', href: 'cpl.html' },
+    { id: 'course-fit', label: 'Course-Fit Finder', href: 'course-fit.html' },
     { id: 'rollout', label: 'Statewide Rollout', href: 'rollout.html' },
     { id: 'partners', label: 'Partners', href: 'partners.html' },
     { id: 'news', label: 'News & Events', href: 'news.html' },

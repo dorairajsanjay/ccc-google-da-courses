@@ -20,7 +20,7 @@ from imscc_check import check_package  # noqa: E402
 
 # ── What the site promises. Change these only when the catalog really changes. ──
 PAGES = ["index.html", "courses.html", "cpl.html", "rollout.html",
-         "partners.html", "news.html", "getting-started.html", "faq.html"]
+         "partners.html", "news.html", "course-fit.html", "getting-started.html", "faq.html"]
 REGULAR_COURSES = ["DA-101", "DA-102", "DA-103", "DA-104", "DA-105",
                    "DA-201", "DA-202", "DA-203", "DA-204", "DA-205"]
 CPL_COURSES = [c for c in REGULAR_COURSES if c != "DA-205"]  # capstone has no CPL
@@ -162,7 +162,7 @@ def check_pages():
                 continue
             report(href not in ("#", ""), f"{name}: empty link ({kind}) {attrs}")
             target, frag = urldefrag(href)
-            target = unquote(target) or name
+            target = unquote(target.split("?", 1)[0]) or name
             full = os.path.normpath(os.path.join(SITE, target))
             report(os.path.exists(full), f"{name}: broken link -> {href}")
             if frag and target.endswith(".html") and target in parsed:
@@ -348,6 +348,27 @@ def check_live(base, manifest):
         code = fetch(urljoin(base, path.replace("(", "%28").replace(")", "%29")), "GET")
         report(code == 200, f"live download {path} -> {code}")
 
+FINDER_URL = "https://coursefit.ccpathways.org/"
+
+
+def check_course_fit():
+    """The Course-Fit Finder is embedded from AWS, never copied into this repo."""
+    print("── Course-Fit Finder embed")
+    html = open(os.path.join(SITE, "course-fit.html"), encoding="utf-8").read()
+    frames = re.findall(r'<iframe[^>]*\bsrc="([^"]+)"', html)
+    report(len(frames) == 1 and frames[0].startswith(FINDER_URL + "?embed=1"),
+           "course-fit.html: must embed exactly one iframe from " + FINDER_URL + "?embed=1")
+    report("100vh" in html and "720px" in html,
+           "course-fit.html: iframe must keep a fixed viewport height (assistant panel stays visible)")
+    report(f'href="{FINDER_URL}"' in html, "course-fit.html: 'open in its own tab' link missing")
+    report("college" in html and "URLSearchParams" in html,
+           "course-fit.html: ?college= / ?q= pass-through missing")
+    for name in ("index.html", "cpl.html", "courses.html"):
+        page = open(os.path.join(SITE, name), encoding="utf-8").read()
+        report('href="course-fit.html"' in page, f"{name}: no link to the Course-Fit Finder")
+    copied = [f for f in os.listdir(SITE) if re.search(r"coci|course_?fit.*\.(json|csv|js)$", f, re.I)]
+    report(not copied, f"finder data or code copied into the repo: {copied}")
+
 
 def main():
     args = sys.argv[1:]
@@ -356,6 +377,7 @@ def main():
     check_content(parsed, manifest)
     check_partner_names()
     pending = check_placeholders()
+    check_course_fit()
     if "--online" in args:
         check_external(external)
     if "--live" in args and manifest:

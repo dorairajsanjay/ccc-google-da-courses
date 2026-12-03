@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course-Fit Finder — CCC Industry Certificate Pathways</title>
+  <meta name="description" content="Select your college to see which existing courses line up with Google certificate content, where Credit for Prior Learning may apply, and what isn't covered yet.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .finder-frame-wrap{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);border:1px solid #e3e7ee}
+    .finder-frame{display:block;width:100%;height:calc(100vh - 90px);min-height:720px;border:0}
+    .finder-note{font-size:.9rem;margin:.75rem 0 0;opacity:.8}
+    @media (max-width:640px){.finder-frame{min-height:600px;height:calc(100vh - 70px)}}
+  </style>
+</head>
+<body data-page="course-fit">
+
+  <div id="site-header"></div>
+
+  <section class="hero hero-sm">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://ai.cccco.edu/">CCCCO AI</a>
+        <span class="sep">/</span>
+        <a href="index.html">Industry Certificates</a>
+        <span class="sep">/</span>
+        <span class="current">Course-Fit Finder</span>
+      </nav>
+      <h1>Course-Fit Finder</h1>
+      <p class="lead">Choose your college to see which of your existing courses (from the Chancellor's Office Curriculum Inventory, COCI) can take in Google certificate content, where Credit for Prior Learning may apply, and which offerings aren't covered yet. Results are starting points for discipline faculty, not decisions.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="finder-frame-wrap">
+        <iframe id="finder" class="finder-frame" title="College Course-Fit Finder" src="https://coursefit.ccpathways.org/?embed=1" loading="eager" allow="clipboard-write"></iframe>
+      </div>
+      <div class="info-box mt-3" style="border-left:4px solid var(--teal);">
+        <h3>How to use the results</h3>
+        <p>The finder compares each college's courses in the Chancellor's Office Curriculum Inventory (COCI) with Google Career Certificate content. Its matches are recommendations and starting points for discipline faculty. Decisions about course content and Credit for Prior Learning rest with faculty and local curriculum committees (Title 5 &sect;55050). Questions or corrections: <a href="mailto:sdorairaj@cccco.edu">sdorairaj@cccco.edu</a>.</p>
+      </div>
+      <p class="finder-note">Prefer a full page? <a id="finder-full" href="https://coursefit.ccpathways.org/" target="_blank" rel="noopener">Open the Course-Fit Finder in its own tab</a>. You can link straight to your college, for example <a href="course-fit.html?college=folsom-lake">course-fit.html?college=folsom-lake</a>.</p>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/components.js"></script>
+  <script>
+    // pass ?college=... (and ?q=...) through to the embedded finder
+    (function () {
+      var p = new URLSearchParams(location.search), q = new URLSearchParams({ embed: '1' });
+      ['college', 'q'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
+      var base = 'https://coursefit.ccpathways.org/?';
+      document.getElementById('finder').src = base + q.toString();
+      q.delete('embed'); document.getElementById('finder-full').href = base + q.toString();
+    })();
+  </script>
+</body>
+</html>
