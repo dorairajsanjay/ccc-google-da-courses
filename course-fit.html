@@ -33,6 +33,10 @@
 
   <section>
     <div class="container">
+      <div class="info-box mb-4" style="border-left:4px solid var(--teal); display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <p style="margin:0;">The finder opens below. If the box below stays blank, open it in its own tab.</p>
+        <a id="finder-open" href="https://coursefit.ccpathways.org/" target="_blank" rel="noopener" class="btn btn-primary">Open the Course-Fit Finder <span class="arrow">&rarr;</span></a>
+      </div>
       <div class="finder-frame-wrap">
         <iframe id="finder" class="finder-frame" title="College Course-Fit Finder" src="https://coursefit.ccpathways.org/?embed=1" loading="eager" allow="clipboard-write"></iframe>
       </div>
@@ -53,7 +57,7 @@
       ['college', 'q'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
       var base = 'https://coursefit.ccpathways.org/?';
       document.getElementById('finder').src = base + q.toString();
-      q.delete('embed'); document.getElementById('finder-full').href = base + q.toString();
+      q.delete('embed'); document.getElementById('finder-full').href = document.getElementById('finder-open').href = base + q.toString();
     })();
   </script>
 </body>
